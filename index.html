@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Поиск заданий: пример подключения</title>
+  <script>
+    // The search window takes its language, and here also the site to search, from <html lang>.
+    var chosen = new URLSearchParams(location.search).get('lang')
+    if (['uk', 'ro', 'pl', 'en'].includes(chosen)) document.documentElement.lang = chosen
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script async src="https://search.printykit.com/widget.js"></script>
+</head>
+<body>
+  <header>
+    <strong>Пример сайта</strong>
+    <a href="#" class="header_search-link" title="Поиск" aria-label="Поиск">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="14" cy="10" r="7"/><path d="m9 15-6 6"/></svg>
+    </a>
+    <nav aria-label="Сайт, по которому ищем">
+      <a href="?lang=uk">Украинский</a>
+      <a href="?lang=ro">Румынский</a>
+      <a href="?lang=pl">Польский</a>
+      <a href="?lang=en">Английский</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Так поиск работает на сайте</h1>
+    <p>Нажмите на лупу вверху и напишите, что ищете. Или откройте готовый пример:</p>
+    <ul id="examples"></ul>
+    <p>Вверху выбирается, по заданиям какого сайта искать. Результаты настоящие и ведут на страницы заданий.</p>
+    <h2>Как подключить</h2>
+    <p>Одна строка в <code>&lt;head&gt;</code> страницы. Окно открывает любая кнопка с классом <code>header_search-link</code>.</p>
+    <pre>&lt;script async src="https://search.printykit.com/widget.js"&gt;&lt;/script&gt;</pre>
+  </main>
+  <script src="examples.js"></script>
+</body>
+</html>
